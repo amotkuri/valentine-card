@@ -1,0 +1,189 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #ffe6f2, #ffb3d9);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+/* soft pattern in the background */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.45) 0, transparent 50%),
+    radial-gradient(circle at 80% 0%, rgba(255, 255, 255, 0.35) 0, transparent 55%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* main card */
+.card {
+  position: relative;
+  width: 360px;
+  max-width: 90vw;
+  height: 480px;
+  max-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+/* border around the card */
+.card-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #ff4d88, #ff80b3, #ffafcc);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* actual content area */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background: #fffdf9;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 20px;
+  overflow: hidden;
+}
+
+/* top "to:" section */
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px dashed #ff99c2;
+  padding-bottom: 10px;
+}
+
+.tiny-heart {
+  font-size: 20px;
+  color: #ff4d88;
+}
+
+.to {
+  margin: 0;
+  font-size: 14px;
+  color: #5b1230;
+  font-weight: 600;
+}
+
+/* message section */
+.card-message h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  color: #d1005d;
+  text-align: center;
+}
+
+.card-message p {
+  margin: 0;
+  font-size: 14px;
+  color: #4a1026;
+  text-align: center;
+}
+
+/* buttons area */
+.card-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 10px;
+  position: relative;
+  height: 48px;
+}
+
+.card-buttons button {
+  border: none;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+
+/* yes button */
+#yesBtn {
+  background: #ff4d88;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(209, 0, 93, 0.5);
+}
+
+#yesBtn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 10px 18px rgba(209, 0, 93, 0.7);
+  background: #ff1a66;
+}
+
+/* no button (will be moved by JS) */
+#noBtn {
+  background: #ffffff;
+  color: #d1005d;
+  border: 2px solid #ff4d88;
+  position: relative;
+}
+
+#noBtn:hover {
+  background: #ffe6f2;
+}
+
+/* response text after clicking yes */
+.response-text {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 15px;
+  color: #5b1230;
+  font-weight: 600;
+  min-height: 1.2em;
+}
+
+/* floating hearts when they click yes */
+.floating-heart {
+  position: fixed;
+  font-size: 24px;
+  opacity: 0.9;
+  animation: floatUp 3s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120px);
+    opacity: 0;
+  }
+}
+
+/* small screens */
+@media (max-width: 400px) {
+  .card {
+    height: 440px;
+  }
+
+  .card-message h1 {
+    font-size: 20px;
+  }
+
+  .card-message p {
+    font-size: 13px;
+  }
+}

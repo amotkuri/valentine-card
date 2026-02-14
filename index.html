@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-bg"></div>
+
+  <div class="card">
+    <div class="card-border"></div>
+    <div class="card-inner">
+      <div class="card-top">
+        <div class="tiny-heart">❤</div>
+        <p class="to">To: someone special</p>
+      </div>
+
+      <div class="card-message">
+        <h1>Can I be your valentine?</h1>
+        <p>
+          from: advaitha 
+        </p>
+      </div>
+
+      <div class="card-buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 😈</button>
+      </div>
+
+      <p id="responseText" class="response-text"></p>
+    </div>
+  </div>
+
+   <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const responseText = document.getElementById("responseText");
+
+    function moveNoButton() {
+      const padding = 20; // keep away from very edge
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const randomX = Math.floor(Math.random() * (maxX - padding)) + padding;
+      const randomY = Math.floor(Math.random() * (maxY - padding)) + padding;
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+      noBtn.style.zIndex = "50";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+
+    yesBtn.addEventListener("click", () => {
+      responseText.textContent = "Yay! You’re stuck with me now 💘";
+      spawnHearts();
+    });
+
+    function spawnHearts() {
+      for (let i = 0; i < 15; i++) {
+        setTimeout(() => {
+          const heart = document.createElement("div");
+          heart.textContent = "❤";
+          heart.className = "floating-heart";
+          const x = Math.random() * window.innerWidth;
+          const y = window.innerHeight - 40;
+          heart.style.left = x + "px";
+          heart.style.top = y + "px";
+          heart.style.color = ["#ff1a66", "#ff4d88", "#ff80b3"][Math.floor(Math.random() * 3)];
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 3000);
+        }, i * 100);
+      }
+    }
+  </script>
+
+</body>
+</html>
